@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Dessert House</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <!-- Font Awesome for Search Icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: #fff;
+ 
+      color: #4b1e1e;
+      text-align: center;
+    }
+
+
+/* Navbar */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #f6c1c6;
+  padding: 10px 40px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 60px;
+  height: 60px;
+}
+
+.site-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #7b1c2e;
+}
+
+.nav-links a {
+  margin: 0 20px;
+  text-decoration: none;
+  color: #7b1c2e;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #b22f46;
+}
+
+.search-section {
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 2px solid #b22f46;
+  border-radius: 20px;
+  padding: 3px 10px;
+}
+
+.search-section input {
+  border: none;
+  outline: none;
+  padding: 5px;
+  width: 120px;
+  background: transparent;
+}
+
+.search-section button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: #7b1c2e;
+  font-size: 16px;
+}
+
+.login-btn {
+  background-color: white;
+  border: 2px solid #7b1c2e;
+  color: #7b1c2e;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.login-btn:hover {
+  background-color: #7b1c2e;
+  color: white;
+}
+
+/* Hero Section */
+.hero img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-top: 10px;
+  border-radius: 10px;
+}
+
+   /* ===== Hero Section ===== */
+    .hero {
+      width: 100%;
+      height: 80vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .hero img.active {
+      opacity: 1;
+    }
+    /* Best Sellers Section */
+     h2 {
+      color: #8c1b2e;
+      font-size: 28px;
+      margin-top: 40px;
+    
+      font-weight: 700;
+      
+    }
+
+    .best-sellers {
+      margin: 40px auto;
+      max-width: 1100px;
+    }
+
+    .seller-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .seller-item {
+      background-color: #fde8e8;
+      border-radius: 20px;
+      padding: 10px;
+      width: 280px;
+      transition: transform 0.3s;
+    }
+
+    .seller-item img {
+      width: 100%;
+      border-radius: 15px;
+    }
+
+    .seller-item:hover {
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 768px) {
+      .seller-grid {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+    /* Testimonials Section */
+    .testimonial-section {
+      background-color: #fde8e8;
+      border-radius: 20px;
+      margin: 40px auto;
+      max-width: 1000px;
+      padding: 30px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testimonial-section p {
+      font-size: 16px;
+      line-height: 1.6;
+      font-weight: 500;
+      color: #000;
+    }
+
+    .testimonial-section h4 {
+      margin-top: 15px;
+      font-weight: 600;
+    }
+
+    .wave-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      background: #d8274c;
+      clip-path: polygon(0 50%, 10% 60%, 20% 50%, 30% 60%, 40% 50%, 50% 60%, 60% 50%, 70% 60%, 80% 50%, 90% 60%, 100% 50%, 100% 100%, 0 100%);
+    }
+
+    /* Best Sellers Section */
+    .best-sellers {
+      margin: 40px auto;
+      max-width: 1100px;
+    }
+
+    .seller-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .seller-item {
+      background-color: #fde8e8;
+      border-radius: 20px;
+      padding: 10px;
+      width: 280px;
+      transition: transform 0.3s;
+    }
+
+    .seller-item img {
+      width: 100%;
+      border-radius: 15px;
+    }
+
+    .seller-item:hover {
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 768px) {
+      .seller-grid {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+    /* Hero Section */
+    .hero1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(to right, #fddede, #f9cfd4);
+      padding: 50px;
+    }
+
+    .hero1 img {
+      width: 60%;
+      border-radius: 10px;
+    }
+
+    .order-btn {
+      background-color: #c83957;
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .order-btn:hover {
+      background-color: #a72e46;
+    }
+
+    /* Footer Section */
+    footer {
+      background-color: #fcd6d6;
+      color: #4b1e1e;
+      text-align: center;
+      position: relative;
+      padding-top: 50px;
+    }
+
+    .wave {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23fcd6d6" fill-opacity="1" d="M0,192L60,197.3C120,203,240,213,360,213.3C480,213,600,203,720,186.7C840,171,960,149,1080,138.7C1200,128,1320,128,1380,128L1440,128L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"></path></svg>') no-repeat;
+      background-size: cover;
+      transform: rotate(180deg);
+    }
+
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 80px 20px 40px;
+      border-top: 1px solid #e5a8a8;
+    }
+
+    .footer-section {
+      flex: 1;
+      min-width: 200px;
+      margin: 20px;
+      text-align: left;
+    }
+
+    .footer-section h3 {
+      text-align: center;
+      color: #7a1122;
+      font-size: 22px;
+      margin-bottom: 20px;
+      text-decoration: underline;
+    }
+
+    .footer-logo {
+      text-align: center;
+    }
+
+    .footer-logo img {
+      width: 100px;
+    }
+
+    .footer-logo h2 {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .footer-links a {
+      display: block;
+      color: #4b1e1e;
+      text-decoration: none;
+      margin: 8px 0;
+      transition: 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: #a72e46;
+    }
+
+    .contact-info p {
+      margin: 8px 0;
+    }
+
+    .social-icons {
+      margin-top: 10px;
+    }
+
+    .social-icons a {
+      margin: 0 8px;
+      font-size: 22px;
+      text-decoration: none;
+      color: #a72e46;
+    }
+
+    .copyright {
+      background-color: #f4bcbc;
+      padding: 10px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero img {
+        width: 100%;
+      }
+
+      .order-btn {
+        margin-top: 20px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .footer-section {
+        text-align: center;
+      }
+    }
+
+      /* Login Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 20px;
+      width: 320px;
+      padding: 25px;
+      position: relative;
+      text-align: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: scale(0.9);}
+      to {opacity: 1; transform: scale(1);}
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 22px;
+      color: #ff4d4d;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .modal-content h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .modal-content input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      outline: none;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .modal-content a {
+      display: inline-block;
+      color: #1a0dab;
+      font-weight: 600;
+      margin-bottom: 15px;
+      text-decoration: none;
+    }
+
+    .get-otp {
+      background: #f8b4b0;
+      color: #6b1d1d;
+      border: none;
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .modal-content p {
+      font-size: 12px;
+      color: #000;
+      text-align: justify;
+      margin-top: 15px;
+      font-weight: 500;
+    }
+
+     .search-container {
+      position: relative;
+    }
+
+    .search-box {
+      border-radius: 20px;
+      border: 1px solid #ccc;
+      padding: 6px 35px 6px 15px;
+      outline: none;
+      width: 160px;
+      transition: width 0.3s ease;
+    }
+
+    .search-box:focus {
+      width: 220px;
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 10px;
+      top: 8px;
+      color: #7a1a1a;
+      cursor: pointer;
+    }
+
+    /* Dropdown */
+    .dropdown-search {
+      display: none;
+      position: absolute;
+      top: 40px;
+      right: 0;
+      background: #fff5f5;
+      border: 1px solid #f2bcbc;
+      border-radius: 8px;
+      padding: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      z-index: 10;
+    }
+
+    .dropdown-search span {
+      display: inline-block;
+      background: #f8e2e2;
+      color: #7a1a1a;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 15px;
+      font-weight: 500;
+      margin: 5px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .dropdown-search span:hover {
+      background-color: #f07b8b;
+      color: #fff;
+    }
+
+    </style>
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header class="navbar">
+    <div class="logo-section">
+      <a href="index.html"><img src="logo.jpg" alt="Dessert Logo" class="logo"></a>
+      <h1 class="site-title">The Dessert House</h1>
+    </div>
+
+    <nav class="nav-links">
+      <a href="aboutus.html">About Us</a>
+      <a href="#">Desserts</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="search-section">
+      <input type="text" placeholder="Search">
+      <button><i class="fa fa-search"></i></button>
+    </div>
+
+    <!-- <div class="search-container">
+      <input type="text" class="search-box" placeholder="Search">
+      <i class="fa-solid fa-magnifying-glass search-icon"></i>-->
+
+      <!-- Dropdown -->
+      <div class="dropdown-search">
+        <span>Brownies</span>
+        <span>Pastry</span>
+        <span>Cup cake</span>
+        <span>Tart</span>
+        <span>Tea cake</span>
+        <span>Jar cake</span>
+      </div>
+    </div>
+
+
+    <button class="login-btn" id="openModal">Log In / Sign Up</button>
+  </header>
+   <!-- Login Modal -->
+  <div class="modal" id="loginModal">
+    <div class="modal-content">
+      <button class="close-btn" id="closeModal">✖</button>
+      <h2>Login / Sign Up</h2>
+      <input type="email" placeholder="Enter Email ID">
+      <a href="#">With Mobile</a>
+      <button class="get-otp">Get OTP →</button>
+      <p>By continuing I agree to The Dessert House’s Terms and Conditions and Privacy Policy.</p>
+    </div>
+  </div>
+
+  <script>
+    const openModal = document.getElementById('openModal');
+    const closeModal = document.getElementById('closeModal');
+    const modal = document.getElementById('loginModal');
+
+    openModal.addEventListener('click', () => {
+      modal.style.display = 'flex';
+    });
+
+    closeModal.addEventListener('click', () => {
+      modal.style.display = 'none';
+    });
+
+    window.addEventListener('click', (e) => {
+      if (e.target === modal) modal.style.display = 'none';
+    });
+  </script>
+
+  <!-- Hero Image Section -->
+ 
+  <!-- Hero Section with Animated Images -->
+  <section class="hero">
+    <img src="indimg1.jpg" alt="Cupcakes" class="active">
+    <img src="indimg2.jpg" alt="Ice Creams">
+    <img src="indimg3.jpg" alt="Biscuits">
+  </section>
+
+   <h2>Our Products</h2>
+  <div class="best-sellers">
+    <div class="seller-grid">
+      <div class="seller-item">
+        <img src="brownies1.jpg" alt="Brownies">
+        <h3> brownies</h3>
+      </div>
+      <div class="seller-item">
+        <img src="pastries.jpg" alt="Pastries">
+        <h3> Pastries</h3>
+      </div>
+      <div class="seller-item">
+        <img src="jarcakes.jpg" alt="Cupcakes">
+        <h3>Jar pcakes</h3>
+      </div>
+    </div>
+  </div>
+   <div class="best-sellers">
+    <div class="seller-grid">
+      <div class="seller-item">
+        <img src="teacakes.jpg" alt="Brownies">
+        <h3>Tea cakes</h3>
+      </div>
+      <div class="seller-item">
+        <img src="tarts.jpg" alt="Pastries">
+        <h3>Tarts</h3>
+      </div>
+      <div class="seller-item">
+        <img src="cupcakes.jpg" alt="Cupcakes">
+        <h3>Cupcakes</h3>
+      </div>
+    </div>
+  </div>
+
+<!-- Testimonials Section -->
+  <h2>Testimonials</h2>
+  <div class="testimonial-section">
+    <p id="testimonial-text">
+      Always a delight coming here for pastries. This The Dessert House outlet may not be very spacious but their pastries are lip smacking good. Loved hazelnut pastry among the ones I tried. Value for money and a must visit place!
+    </p>
+    <h4 id="testimonial-author">Saurabh Mehra, Madurai</h4>
+    <div class="wave-bottom"></div>
+  </div>
+
+  <!-- Best Seller Combos Section -->
+  <h2>Best Seller Combos</h2>
+  <div class="best-sellers">
+    <div class="seller-grid">
+      <div class="seller-item">
+        <img src="https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=600&q=80" alt="Brownies">
+        <h4>Set of six assorted<br> brownies</h4>
+      </div>
+      <div class="seller-item">
+        <img src="pastries.jpg" alt="Pastries">
+        <h4>Set of six assortedb<br> Pastries</h4>
+      </div>
+      <div class="seller-item">
+        <img src="pastries1.jpg" alt="Cupcakes">
+        <h4>Set of six assorted <br>Cupcakes</h4>
+      </div>
+    </div>
+  </div>
+  <!-- Hero Section -->
+  <section class="hero1">
+    <img src="indimg4.jpg" alt="Dessert Image" />
+    <button class="order-btn">Order Online</button>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wave"></div>
+    <div class="footer-content">
+      <div class="footer-section footer-logo">
+        <img src="logo.jpg" alt="Logo" />
+        <h2>The Dessert House</h2>
+      </div>
+
+      <div class="footer-section footer-links">
+        <h3>Quick links</h3>
+        <a href="#">About Us</a>
+        <a href="#">Desserts</a>
+        <a href="#">Contact</a>
+        <a href="#">Blogs</a>
+      </div>
+
+      <div class="footer-section footer-links">
+        <h3>&nbsp;</h3>
+        <a href="#">FAQ</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms and Conditions</a>
+        <a href="#">Refund Policy</a>
+      </div>
+
+      <div class="footer-section contact-info">
+        <h3>&nbsp;</h3>
+        <p>📞 +91 987 654 3210</p>
+        <p>📧 Contact@thedesserthouse.in</p>
+        <div class="social-icons">
+          <a href="#">📺</a>
+          <a href="#">📘</a>
+          <a href="#">📸</a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">2024@thedesserthouse.in</div>
+  </footer>
+
+  <script>
+    // Example JS – Add simple hover animation for button
+    const btn = document.querySelector(".order-btn");
+    btn.addEventListener("mouseover", () => {
+      btn.style.transform = "scale(1.05)";
+    });
+    btn.addEventListener("mouseout", () => {
+      btn.style.transform = "scale(1)";
+    });
+  </script>
+
+  <script>
+    // Array of districts to rotate
+    const districts = ["Madurai", "Chennai", "Coimbatore", "Trichy", "Salem", "Erode", "Tirunelveli"];
+    const authorEl = document.getElementById("testimonial-author");
+
+    let index = 0;
+    setInterval(() => {
+      index = (index + 1) % districts.length;
+      authorEl.textContent = `Saurabh Mehra, ${districts[index]}`;
+    }, 2000); // change every 2 seconds
+  </script>
+
+  <script>
+    // ===== Hero Image Animation Script =====
+    const images = document.querySelectorAll(".hero img");
+    let current = 0;
+
+    setInterval(() => {
+      images[current].classList.remove("active");
+      current = (current + 1) % images.length;
+      images[current].classList.add("active");
+    }, 2000); // Change every 2 seconds
+  </script>
+<script>
+  // Optional JS for Search (example)
+document.querySelector('.search-section button').addEventListener('click', () => {
+  const query = document.querySelector('.search-section input').value.trim();
+  if (query) {
+    alert(`You searched for: ${query}`);
+  } else {
+    alert('Please enter something to search.');
+  }
+});
+</script>
+
+</body>
+</html>

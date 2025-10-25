@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Dessert House</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fff;
+    }
+
+    /* Navbar Styling */
+    .navbar {
+      background-color: #f8c9cc;
+      padding: 12px 40px;
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      color: #a22a3c !important;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .navbar-brand img {
+      width: 40px;
+      height: 40px;
+    }
+
+    .nav-link {
+      color: #a22a3c !important;
+      font-weight: 500;
+      font-size: 1rem;
+    }
+
+    .nav-link:hover {
+      color: #7e1c2d !important;
+    }
+
+    /* Dropdown Menu */
+    .dropdown-menu {
+      background-color: #fbe9ea;
+      border: 1px solid #d6a5a7;
+    }
+
+    .dropdown-menu a {
+      color: #7e1c2d;
+      font-weight: 500;
+    }
+
+    .dropdown-menu a:hover {
+      background-color: #f0cdd0;
+      color: #a22a3c;
+    }
+
+    /* Search box */
+    .search-box {
+      display: flex;
+      align-items: center;
+      border: 1px solid #c67a87;
+      border-radius: 25px;
+      padding: 3px 10px;
+      background-color: white;
+      margin-right: 10px;
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      padding: 5px 8px;
+      font-size: 14px;
+    }
+
+    .search-box button {
+      border: none;
+      background: none;
+      color: #a22a3c;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    /* Login Button */
+    .login-btn {
+      background-color: #a22a3c;
+      color: white;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+
+    .login-btn:hover {
+      background-color: #7e1c2d;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+
+      <!-- Logo -->
+      <a class="navbar-brand" href="#">
+        <img src="https://cdn-icons-png.flaticon.com/512/3081/3081830.png" alt="Logo">
+        The Dessert House
+      </a>
+
+      <!-- Toggle for mobile -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Navbar Links -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="#">About Us</a></li>
+
+          <!-- Desserts Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="dessertDropdown">Desserts</a>
+            <ul class="dropdown-menu" aria-labelledby="dessertDropdown">
+              <li><a class="dropdown-item" href="#">All Desserts</a></li>
+              <li><a class="dropdown-item" href="#">Pastry</a></li>
+              <li><a class="dropdown-item" href="#">Brownies</a></li>
+              <li><a class="dropdown-item" href="#">Tart</a></li>
+              <li><a class="dropdown-item" href="#">Tea Cake</a></li>
+              <li><a class="dropdown-item" href="#">Cup Cake</a></li>
+              <li><a class="dropdown-item" href="#">Jar Cake</a></li>
+              <li><a class="dropdown-item" href="#">Combos</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+        </ul>
+
+        <!-- Search and Login -->
+        <div class="d-flex align-items-center">
+          <div class="search-box">
+            <input type="text" placeholder="Search">
+            <button><i class="fa fa-search"></i></button>
+          </div>
+          <button class="login-btn">Log In / Sign Up</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom JS for Dropdown -->
+  <script>
+    const dropdownToggle = document.getElementById("dessertDropdown");
+    const dropdownMenu = dropdownToggle.nextElementSibling;
+
+    // Hide dropdown initially
+    dropdownMenu.style.display = "none";
+
+    dropdownToggle.addEventListener("click", (e) => {
+      e.preventDefault();
+      dropdownMenu.style.display =
+        dropdownMenu.style.display === "none" ? "block" : "none";
+    });
+
+    // Hide when clicking outside
+    document.addEventListener("click", (e) => {
+      if (!dropdownToggle.contains(e.target) && !dropdownMenu.contains(e.target)) {
+        dropdownMenu.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>

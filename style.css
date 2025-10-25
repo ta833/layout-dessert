@@ -1,0 +1,99 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: #fff;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #f6c1c6;
+  padding: 10px 40px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 60px;
+  height: 60px;
+}
+
+.site-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #7b1c2e;
+}
+
+.nav-links a {
+  margin: 0 20px;
+  text-decoration: none;
+  color: #7b1c2e;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #b22f46;
+}
+
+.search-section {
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 2px solid #b22f46;
+  border-radius: 20px;
+  padding: 3px 10px;
+}
+
+.search-section input {
+  border: none;
+  outline: none;
+  padding: 5px;
+  width: 120px;
+  background: transparent;
+}
+
+.search-section button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: #7b1c2e;
+  font-size: 16px;
+}
+
+.login-btn {
+  background-color: white;
+  border: 2px solid #7b1c2e;
+  color: #7b1c2e;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.login-btn:hover {
+  background-color: #7b1c2e;
+  color: white;
+}
+
+/* Hero Section */
+.hero img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-top: 10px;
+  border-radius: 10px;
+}
